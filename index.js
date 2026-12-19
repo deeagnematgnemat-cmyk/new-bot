@@ -514,6 +514,9 @@ add("owner", "stats احصائيات", "إحصائيات البوت", async (c) 
 add("owner", "restart ريستارت", "إعادة تشغيل", async (c) => { await c.reply("🔄"); save(); process.exit(0); }, O);
 
 // ═════════════ التشغيل ═════════════
+process.on("unhandledRejection", (e) => console.error("unhandledRejection:", e?.message || e));
+process.on("uncaughtException", (e) => console.error("uncaughtException:", e?.message || e));
+
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState("session");
   const { version } = await fetchLatestBaileysVersion();
@@ -524,16 +527,20 @@ async function start() {
 
   if (!sock.authState.creds.registered) {
     setTimeout(async () => {
-      const code = await sock.requestPairingCode(CONFIG.botNumber);
-      console.log(`\n🔑 كود الربط: ${code}\nواتساب ← الأجهزة المرتبطة ← ربط برقم الهاتف\n`);
-    }, 3000);
+      try {
+        const code = await sock.requestPairingCode(CONFIG.botNumber);
+        console.log(`\n🔑 كود الربط: ${code}\nواتساب ← الأجهزة المرتبطة ← ربط برقم الهاتف\n`);
+      } catch (e) {
+        console.error("فشل طلب كود الربط:", e?.message || e);
+      }
+    }, 5000);
   }
 
   sock.ev.on("creds.update", saveCreds);
   sock.ev.on("connection.update", ({ connection, lastDisconnect }) => {
     if (connection === "open") console.log(`✅ ${CONFIG.botName} يعمل الآن`);
     if (connection === "close") {
-      if (lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut) start();
+      if (lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut) setTimeout(start, 3000);
       else console.log("❌ تم تسجيل الخروج، احذف مجلد session وأعد التشغيل");
     }
   });
