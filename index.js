@@ -7,6 +7,9 @@ import crypto from "crypto";
 import sharp from "sharp";
 import { Sticker, StickerTypes } from "wa-sticker-formatter";
 
+// إصلاح Node 18: المكتبة تحتاج crypto كمتغير عام
+globalThis.crypto ??= crypto.webcrypto;
+
 // ═════════════ الإعدادات ═════════════
 const CONFIG = {
   botName: "『✦』 𝐸𝓇𝑒𝓃 🍷 𝐵𝑜𝓉 『✦』",
