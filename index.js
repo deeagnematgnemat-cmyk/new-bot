@@ -1,10 +1,6 @@
-import makeWASocket, {
-  useMultiFileAuthState,
-  DisconnectReason,
-  fetchLatestBaileysVersion,
-  downloadMediaMessage,
-  Browsers,
-} from "@whiskeysockets/baileys";
+import baileys from "@whiskeysockets/baileys";
+const makeWASocket = baileys.default || baileys.makeWASocket || baileys;
+const { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, downloadMediaMessage, Browsers } = baileys;
 import pino from "pino";
 import fs from "fs";
 import crypto from "crypto";
