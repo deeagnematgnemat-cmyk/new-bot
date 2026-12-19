@@ -10,7 +10,7 @@
   "dependencies": {
     "@whiskeysockets/baileys": "^6.7.9",
     "pino": "^9.0.0",
-    "sharp": "^0.33.0",
+    "sharp": "^0.32.6",
     "wa-sticker-formatter": "^4.4.4"
   },
   "engines": {
