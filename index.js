@@ -4,7 +4,7 @@ import pino from 'pino'
 import fs from 'fs'
 
 const BOT = '⟡ 𝑬𝒓𝒆𝒏 / 𝑩𝒐𝒕 ⟡'
-const OWNER = '962796163926'
+const OWNER = '962770442981'
 const CHANNEL = 'https://whatsapp.com/channel/0029VbAyOwm3mFY0ohjZCB04'
 const DIR = process.env.DATA_DIR || './data'
 const PHONE = '962796163926'
