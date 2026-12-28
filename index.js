@@ -4,10 +4,10 @@ import pino from 'pino'
 import fs from 'fs'
 
 const BOT = '⟡ 𝑬𝒓𝒆𝒏 / 𝑩𝒐𝒕 ⟡'
-const OWNER = '962770442981'
+const OWNER = '962796163926'
 const CHANNEL = 'https://whatsapp.com/channel/0029VbAyOwm3mFY0ohjZCB04'
 const DIR = process.env.DATA_DIR || './data'
-const PHONE = '962796163926'
+const PHONE = '962770442981'
 fs.mkdirSync(DIR, { recursive: true })
 const DB = `${DIR}/db.json`
 const db = fs.existsSync(DB) ? JSON.parse(fs.readFileSync(DB)) : { self: false, banned: [], groups: {} }
